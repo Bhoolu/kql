@@ -1,0 +1,7 @@
+ 
+SigninLogs
+|where ResultSignature == "SUCCESS"
+|where LocationDetails.countryOrRegion !in ("GB") //unapproved login for users from NG and GH
+|where UserDisplayName contains "Bolu fadipe"
+|project UserDisplayName, TimeGenerated, Location, IPAddress
+ 
